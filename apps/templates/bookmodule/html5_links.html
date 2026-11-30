@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}HTML5 Links{% endblock title %}
+
+{% block content %}
+<section class="lab5-page">
+    <h1>HTML Links</h1>
+    <p>Links let you move between pages and open useful resources.</p>
+    <nav class="lab5-links" aria-label="HTML link examples">
+        <a href="{% url 'books.index' %}">Books home</a>
+        <a href="{% url 'books.list_books' %}">Browse the book list</a>
+        <a href="https://www.w3.org/">Visit the World Wide Web Consortium</a>
+    </nav>
+</section>
+{% endblock content %}

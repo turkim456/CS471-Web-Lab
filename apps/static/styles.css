@@ -14,3 +14,49 @@
 .topnav a.active {
     color: #008cba;
 }
+
+/* Lab 5: links and page examples */
+.lab5-page {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    color: #243247;
+}
+
+.lab5-page h1 {
+    color: #145b83;
+    text-align: center;
+}
+
+.lab5-links {
+    padding: 1rem;
+    text-align: center;
+    background-color: #eef6fa;
+}
+
+.lab5-links a {
+    display: block;
+    width: fit-content;
+    margin: .8rem auto;
+    padding: .65rem 1rem;
+    color: #075985;
+    background-color: #dceef7;
+}
+
+.lab5-links a:visited { color: #7040a0; }
+.lab5-links a:hover { color: #fff; background-color: #087e8b; }
+.lab5-links a:active { color: #fff; background-color: #c2410c; }
+
+.lab5-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lab5-table th, .lab5-table td {
+    padding: .7rem;
+    border: 1px solid #8797a8;
+    text-align: left;
+}
+
+.lab5-table th { color: #fff; background-color: #145b83; }
+.lab5-table tbody tr:nth-child(even) { background-color: #eef6fa; }

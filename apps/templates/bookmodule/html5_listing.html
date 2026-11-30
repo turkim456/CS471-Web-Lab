@@ -1,0 +1,36 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}HTML Lists{% endblock title %}
+
+{% block content %}
+<section class="lab5-page">
+    <h1>HTML Lists</h1>
+    <h2>Ordered list</h2>
+    <ol>
+        <li>Plan the webpage
+            <ol type="a">
+                <li>Choose the content</li>
+                <li>Arrange the sections</li>
+            </ol>
+        </li>
+        <li>Write the HTML</li>
+        <li>Style the page with CSS</li>
+    </ol>
+    <h2>Unordered list</h2>
+    <ul>
+        <li>HTML
+            <ul>
+                <li>Headings and paragraphs</li>
+                <li>Links and images</li>
+            </ul>
+        </li>
+        <li>CSS</li>
+        <li>Django templates</li>
+    </ul>
+    <h2>Description list</h2>
+    <dl>
+        <dt>HTML</dt><dd>Structures the content of a webpage.</dd>
+        <dt>CSS</dt><dd>Controls the appearance and layout of a webpage.</dd>
+    </dl>
+</section>
+{% endblock content %}

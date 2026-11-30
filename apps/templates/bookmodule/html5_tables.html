@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}HTML Tables{% endblock title %}
+
+{% block content %}
+<section class="lab5-page">
+    <h1>HTML Tables</h1>
+    <p>A table organizes related information into rows and columns.</p>
+    <table class="lab5-table">
+        <caption>Sample course schedule</caption>
+        <thead>
+            <tr><th scope="col">Day</th><th scope="col">Course</th><th scope="col">Room</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Sunday</th><td>Web Development</td><td>Lab 1</td></tr>
+            <tr><th scope="row">Monday</th><td>Database Systems</td><td>Room 204</td></tr>
+            <tr><th scope="row">Tuesday</th><td>Computer Networks</td><td>Lab 2</td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock content %}
