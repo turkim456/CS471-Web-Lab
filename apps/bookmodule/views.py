@@ -1,5 +1,6 @@
 from django.http import HttpResponse
 from django.shortcuts import render
+from .models import Book
 
 
 def index(request):
@@ -39,6 +40,20 @@ def search_books(request):
         return render(request, "bookmodule/bookList.html", {"books": books, "keyword": keyword})
 
     return render(request, "bookmodule/search.html")
+
+
+def simple_query(request):
+    books = Book.objects.filter(title__icontains="and")
+    return render(request, "bookmodule/bookList.html", {"books": books})
+
+
+def complex_query(request):
+    books = (
+        Book.objects.filter(author__isnull=False, title__icontains="and", edition__gte=2)
+        .exclude(price__lte=100)[:10]
+    )
+    template = "bookmodule/bookList.html" if books else "bookmodule/index.html"
+    return render(request, template, {"books": books})
 
 
 def html5_links(request):
