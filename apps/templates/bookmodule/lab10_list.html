@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 10 books{% endblock title %}
+{% block content %}
+<section class="lab10-page">
+    <h1>Lab 10: Books CRUD ({{ part }})</h1>
+    <nav class="lab10-nav" aria-label="Lab 10 parts">
+        <a href="{% url 'books.lab10_part1_list' %}">Part 1: without Django forms</a>
+        <a href="{% url 'books.lab10_part2_list' %}">Part 2: with Django forms</a>
+    </nav>
+    <p><a class="lab10-button" href="{% if part == 'part1' %}{% url 'books.lab10_part1_add' %}{% else %}{% url 'books.lab10_part2_add' %}{% endif %}">Add a book</a></p>
+    <table class="lab10-table">
+        <thead><tr><th>Title</th><th>Author</th><th>Price</th><th>Edition</th><th>Quantity</th><th>Publisher</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td><td>{{ book.author }}</td><td>{{ book.price|floatformat:2 }}</td>
+                <td>{{ book.edition }}</td><td>{{ book.quantity }}</td><td>{{ book.publisher|default:"—" }}</td>
+                <td class="lab10-actions">
+                    <a href="{% if part == 'part1' %}{% url 'books.lab10_part1_edit' book.id %}{% else %}{% url 'books.lab10_part2_edit' book.id %}{% endif %}">Edit</a>
+                    <form method="post" action="{% if part == 'part1' %}{% url 'books.lab10_part1_delete' book.id %}{% else %}{% url 'books.lab10_part2_delete' book.id %}{% endif %}">
+                        {% csrf_token %}<button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% empty %}<tr><td colspan="7">No books yet. Add the first book to get started.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock content %}

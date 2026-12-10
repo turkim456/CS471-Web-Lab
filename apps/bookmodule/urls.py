@@ -3,6 +3,14 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path("lab9_part1/listbooks", views.lab10_part1_list, name="books.lab10_part1_list"),
+    path("lab9_part1/addbook", views.lab10_part1_add, name="books.lab10_part1_add"),
+    path("lab9_part1/editbook/<int:book_id>", views.lab10_part1_edit, name="books.lab10_part1_edit"),
+    path("lab9_part1/deletebook/<int:book_id>", views.lab10_part1_delete, name="books.lab10_part1_delete"),
+    path("lab9_part2/listbooks", views.lab10_part2_list, name="books.lab10_part2_list"),
+    path("lab9_part2/addbook", views.lab10_part2_add, name="books.lab10_part2_add"),
+    path("lab9_part2/editbook/<int:book_id>", views.lab10_part2_edit, name="books.lab10_part2_edit"),
+    path("lab9_part2/deletebook/<int:book_id>", views.lab10_part2_delete, name="books.lab10_part2_delete"),
     path("lab9/task1", views.lab9_task1, name="books.lab9_task1"),
     path("lab9/task2", views.lab9_task2, name="books.lab9_task2"),
     path("lab9/task3", views.lab9_task3, name="books.lab9_task3"),
