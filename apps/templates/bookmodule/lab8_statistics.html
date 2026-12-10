@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 8 Task 5: Book statistics{% endblock title %}
+
+{% block content %}
+<h1>Book statistics</h1>
+<dl>
+    <dt>Number of books</dt><dd>{{ stats.book_count }}</dd>
+    <dt>Total price</dt><dd>{{ stats.total_price|default_if_none:"0" }}</dd>
+    <dt>Average price</dt><dd>{{ stats.average_price|default_if_none:"0"|floatformat:2 }}</dd>
+    <dt>Maximum price</dt><dd>{{ stats.maximum_price|default_if_none:"0" }}</dd>
+    <dt>Minimum price</dt><dd>{{ stats.minimum_price|default_if_none:"0" }}</dd>
+</dl>
+{% endblock content %}

@@ -1,0 +1,19 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 8 Task 7: Students by city{% endblock title %}
+
+{% block content %}
+<h1>Students in each city</h1>
+{% if city_counts %}
+<table>
+    <thead><tr><th>City</th><th>Number of students</th></tr></thead>
+    <tbody>
+    {% for row in city_counts %}
+        <tr><td>{{ row.address__city }}</td><td>{{ row.student_count }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No students have been added yet.</p>
+{% endif %}
+{% endblock content %}

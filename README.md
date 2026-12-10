@@ -17,3 +17,14 @@ Open `/books/search` to search the sample books by title, author, or both. Submi
 ## Lab 7 Django models and queries
 
 Run `python manage.py migrate` to create the `Book` table and load the three sample books from the lab. The book query examples are available at `/books/simple/query` and `/books/complex/query`. Books can also be added and edited through Django admin.
+
+## Lab 8 advanced queries and relationships
+
+Run `python manage.py migrate` to create the student and address tables. Add addresses and students through Django admin, then open:
+
+- `/books/lab8/task1` for books priced at 80 or less using `Q`.
+- `/books/lab8/task2` for books with more than three editions whose title or author contains `qu`.
+- `/books/lab8/task3` for books with at most three editions whose title or author does not contain `qu`.
+- `/books/lab8/task4` for books ordered by title.
+- `/books/lab8/task5` for book count, total, average, maximum, and minimum prices.
+- `/users/lab8/task7` for student counts grouped by city.
