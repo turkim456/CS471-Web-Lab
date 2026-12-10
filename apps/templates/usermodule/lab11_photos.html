@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 11 · Student photos{% endblock %}
+{% block content %}
+<h1>Lab 11 · Image uploads</h1>
+<p><a href="{% url 'users.lab11_photo_add' %}">Upload an image</a> · <a href="{% url 'users.lab11_students' %}">One-address task</a> · <a href="{% url 'users.lab11_students_many' %}">Many-to-many task</a></p>
+<section style="display:flex; flex-wrap:wrap; gap:1rem">
+{% for photo in photos %}<article style="max-width:240px"><h2>{{ photo.name }}</h2><img src="{{ photo.image.url }}" alt="{{ photo.description|default:photo.name }}" style="max-width:220px; max-height:220px"><p>{{ photo.description }}</p><form method="post" action="{% url 'users.lab11_photo_delete' photo.pk %}">{% csrf_token %}<button>Delete</button></form></article>
+{% empty %}<p>No images uploaded yet.</p>{% endfor %}
+</section>
+{% endblock %}

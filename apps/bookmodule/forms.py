@@ -43,4 +43,4 @@ class BookForm(forms.ModelForm):
         edition = self.cleaned_data["edition"]
         if edition < 1:
             raise ValidationError("Edition must be at least 1.")
-        return edition\n
+        return edition

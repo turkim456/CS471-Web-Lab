@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 11 form{% endblock %}
+{% block content %}
+<h1>Lab 11 · {% if instance %}Edit{% else %}Add{% endif %}</h1>
+<form method="post" {% if image %}enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="javascript:history.back()">Cancel</a></p>
+{% endblock %}

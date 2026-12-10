@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 11 · Students{% endblock %}
+{% block content %}
+<h1>Lab 11 · One address per student</h1>
+{% for message in messages %}<p>{{ message }}</p>{% endfor %}
+<nav><a href="{% url 'users.lab11_student_add' %}">Add student</a> · <a href="{% url 'users.lab11_address_add' %}">Add address</a> · <a href="{% url 'users.lab11_students_many' %}">Many-to-many task</a> · <a href="{% url 'users.lab11_photos' %}">Image upload task</a></nav>
+<h2>Students</h2>
+<table><thead><tr><th>Name</th><th>Age</th><th>Address</th><th>Actions</th></tr></thead><tbody>
+{% for student in students %}<tr><td>{{ student.name }}</td><td>{{ student.age }}</td><td>{{ student.address.city }}</td><td><a href="{% url 'users.lab11_student_edit' student.pk %}">Edit</a> <form method="post" action="{% url 'users.lab11_student_delete' student.pk %}" style="display:inline">{% csrf_token %}<button>Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="4">No students yet.</td></tr>{% endfor %}
+</tbody></table>
+<h2>Addresses</h2>
+<ul>{% for address in addresses %}<li>{{ address.city }} <a href="{% url 'users.lab11_address_edit' address.pk %}">Edit</a> <form method="post" action="{% url 'users.lab11_address_delete' address.pk %}" style="display:inline">{% csrf_token %}<button>Delete</button></form></li>{% empty %}<li>Add an address before adding a student.</li>{% endfor %}</ul>
+{% endblock %}

@@ -41,3 +41,13 @@ Run `python manage.py migrate` to load the sample books, publishers, and authors
 - Part 2 uses a `ModelForm` with validation. Start at `/books/lab9_part2/listbooks`.
 
 Each list page links to the other part. Book fields include the display author, price, edition, quantity, publication date, rating, publisher, and linked authors.
+
+## Lab 11 Django forms and file handling
+
+Install dependencies with `pip install -r requirements.txt`, then run `python manage.py migrate` and `python manage.py runserver`. Open the Lab 11 activities at:
+
+- `/users/lab11/students` to add, edit, and delete students and their one-to-one-per-student address assignment (create an address before creating a student).
+- `/users/lab11/many-to-many` to manage students and addresses with a many-to-many relationship; choose multiple addresses on the student form.
+- `/users/lab11/photos` to upload and view student images. Uploaded files are stored under `media/student_photos/` during development.
+
+All records can also be managed through Django admin. Image forms use multipart encoding, `request.FILES`, an `ImageField`, and the development media URL configuration.

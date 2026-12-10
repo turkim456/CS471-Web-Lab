@@ -53,4 +53,4 @@ def save_book_without_form(data, existing=None):
     with transaction.atomic():
         book.save()
         book.authors.set(authors)
-    return book, {}\n
+    return book, {}
