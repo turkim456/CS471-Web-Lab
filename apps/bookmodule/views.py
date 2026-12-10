@@ -18,6 +18,29 @@ def aboutus(request):
     return render(request, "bookmodule/aboutus.html")
 
 
+def __getBooksList():
+    return [
+        {"id": 12344321, "title": "Continuous Delivery", "author": "J.Humble and D. Farley"},
+        {"id": 56788765, "title": "Reversing: Secrets of Reverse Engineering", "author": "E. Eilam"},
+        {"id": 43211234, "title": "The Hundred-Page Machine Learning Book", "author": "Andriy Burkov"},
+    ]
+
+
+def search_books(request):
+    if request.method == "POST":
+        keyword = request.POST.get("keyword", "").strip().casefold()
+        search_title = request.POST.get("option1")
+        search_author = request.POST.get("option2")
+        books = [
+            book for book in __getBooksList()
+            if (search_title and keyword in book["title"].casefold())
+            or (search_author and keyword in book["author"].casefold())
+        ]
+        return render(request, "bookmodule/bookList.html", {"books": books, "keyword": keyword})
+
+    return render(request, "bookmodule/search.html")
+
+
 def html5_links(request):
     return render(request, "bookmodule/html5_links.html")
 
