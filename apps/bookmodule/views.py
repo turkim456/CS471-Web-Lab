@@ -1,7 +1,8 @@
 from django.http import HttpResponse
 from django.shortcuts import render
-from django.db.models import Avg, Count, Max, Min, Q, Sum
-from .models import Book
+from django.db.models import Avg, Count, F, Max, Min, OuterRef, Prefetch, Q, Subquery, Sum, Value, FloatField, ExpressionWrapper
+from django.db.models.functions import Coalesce
+from .models import Book, Publisher
 
 
 def index(request):
@@ -83,6 +84,81 @@ def lab8_task5(request):
         maximum_price=Max("price"), minimum_price=Min("price"),
     )
     return render(request, "bookmodule/lab8_statistics.html", {"stats": stats})
+
+
+def lab9_task1(request):
+    total_stock = Book.objects.aggregate(total=Sum("quantity"))["total"] or 0
+    if total_stock:
+        books = Book.objects.annotate(availability=ExpressionWrapper(
+            100.0 * F("quantity") / Value(total_stock), output_field=FloatField()
+        ))
+    else:
+        books = Book.objects.annotate(availability=Value(0.0, output_field=FloatField()))
+    return render(request, "bookmodule/lab9_books.html", {
+        "title": "Lab 9 Task 1: Book availability", "books": books, "value_label": "Availability (%)",
+        "value_field": "availability", "total_stock": total_stock,
+    })
+
+
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(total_stock=Coalesce(Sum("books__quantity"), Value(0)))
+    return render(request, "bookmodule/lab9_publishers.html", {
+        "title": "Lab 9 Task 2: Total stock by publisher",
+        "rows": [(publisher, [publisher.total_stock], ()) for publisher in publishers],
+        "columns": ("Total stock",),
+    })
+
+
+def lab9_task3(request):
+    oldest_book = Book.objects.filter(publisher=OuterRef("pk")).order_by("pubdate", "pk")
+    publishers = Publisher.objects.annotate(
+        oldest_book_title=Subquery(oldest_book.values("title")[:1]),
+        oldest_book_date=Subquery(oldest_book.values("pubdate")[:1]),
+    ).order_by("name")
+    return render(request, "bookmodule/lab9_publishers.html", {
+        "title": "Lab 9 Task 3: Oldest book by publisher",
+        "rows": [(publisher, [publisher.oldest_book_title, publisher.oldest_book_date], ()) for publisher in publishers],
+        "columns": ("Oldest book", "Published"),
+    })
+
+
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(
+        average_price=Avg("books__price"), minimum_price=Min("books__price"), maximum_price=Max("books__price")
+    ).order_by("name")
+    return render(request, "bookmodule/lab9_publishers.html", {
+        "title": "Lab 9 Task 4: Price statistics by publisher",
+        "rows": [(publisher, [publisher.average_price, publisher.minimum_price, publisher.maximum_price], ()) for publisher in publishers],
+        "columns": ("Average price", "Minimum price", "Maximum price"),
+    })
+
+
+def lab9_task5(request):
+    publishers = Publisher.objects.annotate(
+        highly_rated_count=Count("books", filter=Q(books__rating__gte=4))
+    ).prefetch_related(
+        Prefetch("books", queryset=Book.objects.filter(rating__gte=4).order_by("title"), to_attr="highly_rated_books")
+    ).order_by("name")
+    return render(request, "bookmodule/lab9_publishers.html", {
+        "title": "Lab 9 Task 5: Highly rated books",
+        "rows": [(
+            publisher, [publisher.highly_rated_count],
+            publisher.highly_rated_books,
+        ) for publisher in publishers],
+        "columns": ("Highly rated books (rating ≥ 4)",),
+        "show_book_details": True,
+    })
+
+
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(qualifying_book_count=Count(
+        "books", filter=Q(books__price__gt=50, books__quantity__gte=1, books__quantity__lt=5)
+    )).order_by("name")
+    return render(request, "bookmodule/lab9_publishers.html", {
+        "title": "Lab 9 Task 6: Matching books by publisher",
+        "rows": [(publisher, [publisher.qualifying_book_count], ()) for publisher in publishers],
+        "columns": ("Matching books",),
+    })
 
 
 def html5_links(request):

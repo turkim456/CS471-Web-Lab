@@ -28,3 +28,7 @@ Run `python manage.py migrate` to create the student and address tables. Add add
 - `/books/lab8/task4` for books ordered by title.
 - `/books/lab8/task5` for book count, total, average, maximum, and minimum prices.
 - `/users/lab8/task7` for student counts grouped by city.
+
+## Lab 9 annotations and grouped queries
+
+Run `python manage.py migrate` to add publishers, authors, and sample books with stock, publication dates, and ratings. Open `/books/lab9/task1` through `/books/lab9/task6` for availability percentages, stock totals, the oldest book per publisher, price statistics, highly rated book counts, and filtered book counts. The sample data links books to publishers and authors; more records can be managed through Django admin.

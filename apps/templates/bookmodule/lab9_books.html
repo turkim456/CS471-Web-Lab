@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p>Total stock across all books: {{ total_stock }}</p>
+<table>
+    <thead><tr><th>Book</th><th>Publisher</th><th>Quantity</th><th>{{ value_label }}</th></tr></thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.publisher|default:"—" }}</td>
+            <td>{{ book.quantity }}</td>
+            <td>{{ book.availability|floatformat:2 }}%</td>
+        </tr>
+        {% empty %}<tr><td colspan="4">No books found.</td></tr>{% endfor %}
+    </tbody>
+</table>
+{% endblock content %}

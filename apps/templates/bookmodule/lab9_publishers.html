@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<table>
+    <thead>
+        <tr><th>Publisher</th>{% for label in columns %}<th>{{ label }}</th>{% endfor %}{% if show_book_details %}<th>Book names and quantity</th>{% endif %}</tr>
+    </thead>
+    <tbody>
+        {% for publisher, values, rated_books in rows %}
+        <tr>
+            <td>{{ publisher.name }}</td>
+            {% for value in values %}<td>{{ value|default_if_none:"—" }}</td>{% endfor %}
+            {% if show_book_details %}<td><ul>{% for book in rated_books %}<li>{{ book.title }} ({{ book.quantity }})</li>{% empty %}<li>None</li>{% endfor %}</ul></td>{% endif %}
+        </tr>
+        {% empty %}<tr><td colspan="4">No publishers found.</td>{% endfor %}
+    </tbody>
+</table>
+{% endblock content %}
